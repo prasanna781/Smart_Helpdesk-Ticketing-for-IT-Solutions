@@ -1,0 +1,40 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Smart Helpdesk</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f5f7fa; color:#333 }
+        .container { max-width:600px; margin:40px auto; padding:20px }
+        .card { background:white; padding:30px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08) }
+        textarea { width:100%; min-height:120px; padding:10px; border:1px solid #ddd; border-radius:6px }
+        select,input,button { width:100%; padding:10px; margin-top:10px; border-radius:6px; border:1px solid #ddd }
+        button { background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); color:white; border:none; cursor:pointer }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h2>Provide Feedback for Ticket #{{ ticket[0] }}</h2>
+            <p><strong>Issue:</strong> {{ ticket[1] }}</p>
+            <form method="post">
+                <label for="rating">Rating (1-5)</label>
+                <select name="rating" id="rating" required>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Okay</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Very Poor</option>
+                </select>
+
+                <label for="feedback">Comments (optional)</label>
+                <textarea name="feedback" id="feedback" placeholder="Share any details..."></textarea>
+
+                <button type="submit">Submit Feedback</button>
+            </form>
+            <p style="margin-top:12px"><a href="/dashboard">← Back to Dashboard</a></p>
+        </div>
+    </div>
+</body>
+</html>

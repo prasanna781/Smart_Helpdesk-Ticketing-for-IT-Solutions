@@ -1,0 +1,6 @@
+Flask
+requests
+# Optional (used for server-side transcription / AI features):
+# openai
+# SpeechRecognition
+# pydub
